@@ -39,7 +39,7 @@ db.pedidos.createIndex(
     { name: 'idx_pedidos_fecha_estado' }
 );
 
-// 3. Catálogo de 20 videojuegos realistas
+// 3. Catálogo de 29 videojuegos realistas
 const videojuegosData = [
     {
         _id: new ObjectId(),
@@ -52,7 +52,7 @@ const videojuegosData = [
         precio: 69.99,
         stock: 25,
         clasificacionEsrb: 'M',
-        imagenUrl: 'https://placehold.co/400x500/1b1b2f/e0a96d?text=Elden+Ring'
+        imagenUrl: '/assets/EldenRingShadowoftheErdtreeEdition.jpg'
     },
     {
         _id: new ObjectId(),
@@ -65,7 +65,7 @@ const videojuegosData = [
         precio: 69.99,
         stock: 18,
         clasificacionEsrb: 'E10+',
-        imagenUrl: 'https://placehold.co/400x500/162447/64dfdf?text=Zelda+TOTK'
+        imagenUrl: '/assets/TheLegendofZeldaTearsoftheKingdom.jpg'
     },
     {
         _id: new ObjectId(),
@@ -78,7 +78,7 @@ const videojuegosData = [
         precio: 59.99,
         stock: 14,
         clasificacionEsrb: 'M',
-        imagenUrl: 'https://placehold.co/400x500/1f4068/f8f9fa?text=God+of+War'
+        imagenUrl: '/assets/GodofWarRagnarok.jpg'
     },
     {
         _id: new ObjectId(),
@@ -91,7 +91,7 @@ const videojuegosData = [
         precio: 54.99,
         stock: 22,
         clasificacionEsrb: 'M',
-        imagenUrl: 'https://placehold.co/400x500/0f0e17/f2e527?text=Cyberpunk+2077'
+        imagenUrl: '/assets/Cyberpunk2077UltimateEdition.jpg'
     },
     {
         _id: new ObjectId(),
@@ -104,7 +104,7 @@ const videojuegosData = [
         precio: 39.99,
         stock: 16,
         clasificacionEsrb: 'T',
-        imagenUrl: 'https://placehold.co/400x500/1b262c/bbe1fa?text=Halo+Infinite'
+        imagenUrl: '/assets/HaloInfinite.jpg'
     },
     {
         _id: new ObjectId(),
@@ -117,7 +117,7 @@ const videojuegosData = [
         precio: 49.99,
         stock: 19,
         clasificacionEsrb: 'E',
-        imagenUrl: 'https://placehold.co/400x500/2b2d42/ff6b6b?text=Forza+Horizon+5'
+        imagenUrl: '/assets/ForzaHorizon5.jpg'
     },
     {
         _id: new ObjectId(),
@@ -130,7 +130,7 @@ const videojuegosData = [
         precio: 59.99,
         stock: 30,
         clasificacionEsrb: 'M',
-        imagenUrl: 'https://placehold.co/400x500/240046/ff9e00?text=Baldurs+Gate+3'
+        imagenUrl: '/assets/BaldursGate3.jpg'
     },
     {
         _id: new ObjectId(),
@@ -143,7 +143,7 @@ const videojuegosData = [
         precio: 59.99,
         stock: 27,
         clasificacionEsrb: 'E',
-        imagenUrl: 'https://placehold.co/400x500/d90429/ffffff?text=Mario+Wonder'
+        imagenUrl: '/assets/SuperMarioBrosWonder.jpg'
     },
     {
         _id: new ObjectId(),
@@ -156,7 +156,7 @@ const videojuegosData = [
         precio: 69.99,
         stock: 4,
         clasificacionEsrb: 'T',
-        imagenUrl: 'https://placehold.co/400x500/660708/ffffff?text=Spider-Man+2'
+        imagenUrl: '/assets/MarvelsSpiderMan2.jpg'
     },
     {
         _id: new ObjectId(),
@@ -169,7 +169,7 @@ const videojuegosData = [
         precio: 14.99,
         stock: 40,
         clasificacionEsrb: 'E10+',
-        imagenUrl: 'https://placehold.co/400x500/14213d/e5e5e5?text=Hollow+Knight'
+        imagenUrl: '/assets/HollowKnight.jpg'
     },
     {
         _id: new ObjectId(),
@@ -182,7 +182,7 @@ const videojuegosData = [
         precio: 49.99,
         stock: 11,
         clasificacionEsrb: 'M',
-        imagenUrl: 'https://placehold.co/400x500/1a1423/e63946?text=Resident+Evil+4'
+        imagenUrl: '/assets/ResidentEvil4Remake.jpg'
     },
     {
         _id: new ObjectId(),
@@ -195,7 +195,7 @@ const videojuegosData = [
         precio: 69.99,
         stock: 35,
         clasificacionEsrb: 'E',
-        imagenUrl: 'https://placehold.co/400x500/0b3954/bfd7ea?text=EA+Sports+FC+25'
+        imagenUrl: '/assets/EASportsFC25.jpg'
     },
     {
         _id: new ObjectId(),
@@ -208,7 +208,7 @@ const videojuegosData = [
         precio: 59.99,
         stock: 3,
         clasificacionEsrb: 'E',
-        imagenUrl: 'https://placehold.co/400x500/003049/fcbf49?text=Mario+Kart+8'
+        imagenUrl: '/assets/MarioKart8Deluxe.jpg'
     },
     {
         _id: new ObjectId(),
@@ -221,7 +221,7 @@ const videojuegosData = [
         precio: 39.99,
         stock: 15,
         clasificacionEsrb: 'T',
-        imagenUrl: 'https://placehold.co/400x500/3d2c2e/f7b801?text=Age+of+Empires+IV'
+        imagenUrl: '/assets/AgeofEmpiresIV.jpg'
     },
     {
         _id: new ObjectId(),
@@ -234,7 +234,7 @@ const videojuegosData = [
         precio: 69.99,
         stock: 2,
         clasificacionEsrb: 'M',
-        imagenUrl: 'https://placehold.co/400x500/0d1b2a/e0e1dd?text=Starfield'
+        imagenUrl: '/assets/Starfield.jpg'
     },
     {
         _id: new ObjectId(),
@@ -247,7 +247,7 @@ const videojuegosData = [
         precio: 29.99,
         stock: 21,
         clasificacionEsrb: 'M',
-        imagenUrl: 'https://placehold.co/400x500/370617/faa307?text=DOOM+Eternal'
+        imagenUrl: '/assets/DOOMEternal.jpg'
     },
     {
         _id: new ObjectId(),
@@ -260,7 +260,7 @@ const videojuegosData = [
         precio: 39.99,
         stock: 5,
         clasificacionEsrb: 'T',
-        imagenUrl: 'https://placehold.co/400x500/1d3557/f1faee?text=Metroid+Prime'
+        imagenUrl: '/assets/MetroidPrimeRemastered.jpg'
     },
     {
         _id: new ObjectId(),
@@ -273,20 +273,7 @@ const videojuegosData = [
         precio: 59.99,
         stock: 0,
         clasificacionEsrb: 'E',
-        imagenUrl: 'https://placehold.co/400x500/001d3d/ffd60a?text=Gran+Turismo+7'
-    },
-    {
-        _id: new ObjectId(),
-        codigoSku: 'NG-PC-019',
-        titulo: 'Sid Meiers Civilization VI',
-        genero: 'Estrategia',
-        plataforma: 'PC',
-        desarrollador: 'Firaxis Games',
-        anioLanzamiento: 2016,
-        precio: 24.99,
-        stock: 28,
-        clasificacionEsrb: 'E10+',
-        imagenUrl: 'https://placehold.co/400x500/283618/fefae0?text=Civilization+VI'
+        imagenUrl: '/assets/GranTurismo7.jpg'
     },
     {
         _id: new ObjectId(),
@@ -299,7 +286,137 @@ const videojuegosData = [
         precio: 59.99,
         stock: 9,
         clasificacionEsrb: 'M',
-        imagenUrl: 'https://placehold.co/400x500/10002b/c77dff?text=Alan+Wake+2'
+        imagenUrl: '/assets/AlanWake2.jpg'
+    },
+    {
+        _id: new ObjectId(),
+        codigoSku: 'NG-PC-021',
+        titulo: 'BioShock Remastered',
+        genero: 'Shooter',
+        plataforma: 'PC',
+        desarrollador: 'Irrational Games',
+        anioLanzamiento: 2016,
+        precio: 19.99,
+        stock: 20,
+        clasificacionEsrb: 'M',
+        imagenUrl: '/assets/bioshok.jpg'
+    },
+    {
+        _id: new ObjectId(),
+        codigoSku: 'NG-PC-022',
+        titulo: 'Call of Duty: Black Ops III',
+        genero: 'Shooter',
+        plataforma: 'PC',
+        desarrollador: 'Treyarch',
+        anioLanzamiento: 2015,
+        precio: 29.99,
+        stock: 17,
+        clasificacionEsrb: 'M',
+        imagenUrl: '/assets/bo3.jpg'
+    },
+    {
+        _id: new ObjectId(),
+        codigoSku: 'NG-PC-023',
+        titulo: 'Bully: Scholarship Edition',
+        genero: 'Aventura',
+        plataforma: 'PC',
+        desarrollador: 'Rockstar New England',
+        anioLanzamiento: 2008,
+        precio: 14.99,
+        stock: 12,
+        clasificacionEsrb: 'T',
+        imagenUrl: '/assets/bu.jpg'
+    },
+    {
+        _id: new ObjectId(),
+        codigoSku: 'NG-PC-024',
+        titulo: 'Doki Doki Literature Club Plus!',
+        genero: 'Aventura',
+        plataforma: 'PC',
+        desarrollador: 'Team Salvato',
+        anioLanzamiento: 2021,
+        precio: 14.99,
+        stock: 23,
+        clasificacionEsrb: 'M',
+        imagenUrl: '/assets/ddlc.jpg'
+    },
+    {
+        _id: new ObjectId(),
+        codigoSku: 'NG-PC-025',
+        titulo: 'MOUSE: P.I. For Hire',
+        genero: 'Shooter',
+        plataforma: 'PC',
+        desarrollador: 'Fumi Games',
+        anioLanzamiento: 2026,
+        precio: 29.99,
+        stock: 14,
+        clasificacionEsrb: 'T',
+        imagenUrl: '/assets/mousedoom.jpg'
+    },
+    {
+        _id: new ObjectId(),
+        codigoSku: 'NG-PS5-026',
+        titulo: 'Pragmata',
+        genero: 'Acción',
+        plataforma: 'PS5',
+        desarrollador: 'Capcom',
+        anioLanzamiento: 2026,
+        precio: 59.99,
+        stock: 10,
+        clasificacionEsrb: 'T',
+        imagenUrl: '/assets/prag.jpg'
+    },
+    {
+        _id: new ObjectId(),
+        codigoSku: 'NG-PC-027',
+        titulo: 'Red Dead Redemption',
+        genero: 'Aventura',
+        plataforma: 'PC',
+        desarrollador: 'Rockstar San Diego',
+        anioLanzamiento: 2010,
+        precio: 49.99,
+        stock: 16,
+        clasificacionEsrb: 'M',
+        imagenUrl: '/assets/rdr.jpg'
+    },
+    {
+        _id: new ObjectId(),
+        codigoSku: 'NG-PC-028',
+        titulo: 'Resident Evil 7: Biohazard',
+        genero: 'Terror',
+        plataforma: 'PC',
+        desarrollador: 'Capcom',
+        anioLanzamiento: 2017,
+        precio: 19.99,
+        stock: 13,
+        clasificacionEsrb: 'M',
+        imagenUrl: '/assets/re7.jpg'
+    },
+    {
+        _id: new ObjectId(),
+        codigoSku: 'NG-PS5-029',
+        titulo: 'Resident Evil Requiem',
+        genero: 'Terror',
+        plataforma: 'PS5',
+        desarrollador: 'Capcom',
+        anioLanzamiento: 2026,
+        precio: 69.99,
+        stock: 8,
+        clasificacionEsrb: 'M',
+        imagenUrl: '/assets/re9.jpg'
+    },
+    {
+        _id: new ObjectId(),
+        codigoSku: 'NG-PC-030',
+        titulo: 'Far Far West',
+        genero: 'Shooter',
+        plataforma: 'PC',
+        desarrollador: 'Evil Raptor',
+        anioLanzamiento: 2026,
+        precio: 24.99,
+        stock: 18,
+        clasificacionEsrb: 'T',
+        imagenUrl: '/assets/imagenJuego.png'
     }
 ];
 
@@ -530,16 +647,16 @@ const pedidosData = [
     crearPedido(5,  '2026-09-19T13:15:00Z', 'ENTREGADO',  'PayPal',             [ { gameIdx: 1, cantidad: 1 }, { gameIdx: 16, cantidad: 1 } ]),
     crearPedido(6,  '2026-09-24T09:40:00Z', 'ENTREGADO',  'Tarjeta de Crédito', [ { gameIdx: 0, cantidad: 1 }, { gameIdx: 9, cantidad: 2 }, { gameIdx: 10, cantidad: 1 } ]),
     crearPedido(7,  '2026-09-29T17:50:00Z', 'CANCELADO',  'Tarjeta de Débito',  [ { gameIdx: 14, cantidad: 1 } ]),
-    crearPedido(8,  '2026-10-03T12:05:00Z', 'ENTREGADO',  'Transferencia SPEI', [ { gameIdx: 13, cantidad: 1 }, { gameIdx: 18, cantidad: 1 } ]),
+    crearPedido(8,  '2026-10-03T12:05:00Z', 'ENTREGADO',  'Transferencia SPEI', [ { gameIdx: 13, cantidad: 1 }, { gameIdx: 14, cantidad: 1 } ]),
     crearPedido(9,  '2026-10-07T15:25:00Z', 'ENTREGADO',  'PayPal',             [ { gameIdx: 11, cantidad: 2 } ]),
     crearPedido(10, '2026-10-11T19:10:00Z', 'ENTREGADO',  'Tarjeta de Crédito', [ { gameIdx: 5, cantidad: 1 }, { gameIdx: 17, cantidad: 1 } ]),
     crearPedido(11, '2026-10-16T10:55:00Z', 'ENVIADO',    'Tarjeta de Débito',  [ { gameIdx: 6, cantidad: 1 }, { gameIdx: 9, cantidad: 1 } ]),
-    crearPedido(12, '2026-10-21T21:30:00Z', 'ENVIADO',    'PayPal',             [ { gameIdx: 3, cantidad: 1 }, { gameIdx: 15, cantidad: 1 }, { gameIdx: 18, cantidad: 1 } ]),
+    crearPedido(12, '2026-10-21T21:30:00Z', 'ENVIADO',    'PayPal',             [ { gameIdx: 3, cantidad: 1 }, { gameIdx: 15, cantidad: 1 }, { gameIdx: 14, cantidad: 1 } ]),
     crearPedido(13, '2026-10-26T14:00:00Z', 'ENVIADO',    'Transferencia SPEI', [ { gameIdx: 9, cantidad: 3 } ]),
-    crearPedido(14, '2026-11-01T16:45:00Z', 'PROCESANDO', 'Tarjeta de Crédito', [ { gameIdx: 10, cantidad: 1 }, { gameIdx: 19, cantidad: 1 } ]),
+    crearPedido(14, '2026-11-01T16:45:00Z', 'PROCESANDO', 'Tarjeta de Crédito', [ { gameIdx: 10, cantidad: 1 }, { gameIdx: 18, cantidad: 1 } ]),
     crearPedido(15, '2026-11-06T11:30:00Z', 'PROCESANDO', 'PayPal',             [ { gameIdx: 7, cantidad: 1 }, { gameIdx: 12, cantidad: 2 } ]),
     crearPedido(16, '2026-11-12T18:15:00Z', 'PROCESANDO', 'Tarjeta de Débito',  [ { gameIdx: 11, cantidad: 1 }, { gameIdx: 2, cantidad: 1 } ]),
-    crearPedido(17, '2026-11-18T13:50:00Z', 'PENDIENTE',  'Transferencia SPEI', [ { gameIdx: 19, cantidad: 1 } ]),
+    crearPedido(17, '2026-11-18T13:50:00Z', 'PENDIENTE',  'Transferencia SPEI', [ { gameIdx: 18, cantidad: 1 } ]),
     crearPedido(18, '2026-11-25T15:05:00Z', 'PENDIENTE',  'Tarjeta de Crédito', [ { gameIdx: 4, cantidad: 1 }, { gameIdx: 5, cantidad: 1 }, { gameIdx: 14, cantidad: 1 } ]),
     crearPedido(19, '2026-12-01T17:40:00Z', 'PENDIENTE',  'PayPal',             [ { gameIdx: 1, cantidad: 1 }, { gameIdx: 8, cantidad: 1 } ])
 ];

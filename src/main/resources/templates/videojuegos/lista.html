@@ -133,8 +133,17 @@
                     <tr th:each="v : ${videojuegos}">
                         <td class="ps-3">
                             <div class="d-flex align-items-center gap-2">
-                                <img th:src="${#strings.isEmpty(v.imagenUrl) ? 'https://placehold.co/48x60/131a2a/00e5ff?text=NG' : v.imagenUrl}"
-                                     alt="Portada" class="ng-cover-thumb">
+                                <div class="flex-shrink-0">
+                                    <img th:if="${!#strings.isEmpty(v.imagenUrl)}"
+                                         th:src="${v.imagenUrl}"
+                                         th:alt="'Portada de ' + ${v.titulo}"
+                                         class="ng-cover-thumb" loading="lazy"
+                                         onerror="this.classList.add('d-none'); this.nextElementSibling.classList.remove('d-none');">
+                                    <div class="ng-cover-thumb ng-cover-fallback"
+                                         th:classappend="${!#strings.isEmpty(v.imagenUrl)} ? 'd-none' : ''">
+                                        <i class="bi bi-controller"></i>
+                                    </div>
+                                </div>
                                 <span class="fw-semibold text-white" th:text="${v.titulo}">Título</span>
                             </div>
                         </td>

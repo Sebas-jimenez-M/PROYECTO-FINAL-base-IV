@@ -86,11 +86,27 @@
             color: #ffffff;
         }
         .ng-cover-thumb {
-            width: 48px;
-            height: 60px;
+            width: 56px;
+            height: 72px;
             object-fit: cover;
-            border-radius: 0.4rem;
+            border-radius: 0.5rem;
             border: 1px solid var(--ng-border);
+            flex-shrink: 0;
+        }
+        .ng-cover-card {
+            width: 100px;
+            height: 132px;
+            object-fit: cover;
+            border-radius: 0.75rem;
+            border: 1px solid var(--ng-border);
+            flex-shrink: 0;
+        }
+        .ng-cover-fallback {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, var(--ng-surface-alt), var(--ng-surface));
+            color: var(--ng-muted);
         }
         .ng-footer {
             margin-top: auto;
