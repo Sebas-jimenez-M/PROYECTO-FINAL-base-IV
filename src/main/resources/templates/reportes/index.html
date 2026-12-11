@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Reportes y Analítica')}"></head>
+<body>
+
+<nav th:replace="~{fragments/layout :: navbar('reportes')}"></nav>
+<div th:replace="~{fragments/layout :: alerts}"></div>
+
+<main class="container my-4">
+    <div class="mb-4">
+        <h2 class="fw-bold mb-1"><i class="bi bi-bar-chart-line text-info me-2"></i>Reportes Analíticos (Aggregation Pipeline)</h2>
+        <p class="text-secondary mb-0">Indicadores calculados directamente en MongoDB mediante <code>MongoTemplate</code> y <code>Aggregation</code>.</p>
+    </div>
+
+    <!-- KPIs generales -->
+    <div class="row g-3 mb-4">
+        <div class="col-md-3 col-6">
+            <div class="p-3 ng-card text-center">
+                <div class="fs-3 fw-bold text-info" th:text="${totalTitulosCatalogo}">0</div>
+                <div class="small text-secondary">Títulos en Catálogo</div>
+            </div>
+        </div>
+        <div class="col-md-3 col-6">
+            <div class="p-3 ng-card text-center">
+                <div class="fs-3 fw-bold text-primary" th:text="${totalStockCatalogo}">0</div>
+                <div class="small text-secondary">Unidades en Stock</div>
+            </div>
+        </div>
+        <div class="col-md-3 col-6">
+            <div class="p-3 ng-card text-center">
+                <div class="fs-3 fw-bold text-warning" th:text="${totalUnidadesVendidas}">0</div>
+                <div class="small text-secondary">Unidades Vendidas</div>
+            </div>
+        </div>
+        <div class="col-md-3 col-6">
+            <div class="p-3 ng-card text-center">
+                <div class="fs-3 fw-bold text-success" th:text="'$' + ${#numbers.formatDecimal(totalIngresos, 1, 2)}">$0.00</div>
+                <div class="small text-secondary">Ingresos Totales</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-4">
+        <!-- Pipeline 1: Catálogo por género -->
+        <div class="col-lg-6">
+            <div class="card ng-card h-100">
+                <div class="card-header ng-card-header">
+                    <h5 class="mb-0 text-white"><i class="bi bi-tags text-info me-2"></i>Catálogo por Género</h5>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive mb-3">
+                        <table class="table table-dark-ng table-sm align-middle mb-0">
+                            <thead>
+                            <tr>
+                                <th>Género</th>
+                                <th class="text-center">Títulos</th>
+                                <th class="text-center">Stock Total</th>
+                                <th class="text-end">Precio Prom.</th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            <tr th:each="r : ${estadisticasGenero}">
+                                <td class="fw-semibold text-white" th:text="${r.genero}">Género</td>
+                                <td class="text-center"><span class="badge bg-info text-dark" th:text="${r.totalTitulos}">0</span></td>
+                                <td class="text-center" th:text="${r.stockTotal}">0</td>
+                                <td class="text-end text-info fw-semibold"
+                                    th:text="'$' + ${#numbers.formatDecimal(r.precioPromedio, 1, 2)}">$0.00</td>
+                            </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <h6 class="small text-secondary text-uppercase mt-4 mb-3">Distribución de Stock por Género</h6>
+                    <div class="d-flex flex-column gap-2">
+                        <div th:each="r : ${estadisticasGenero}">
+                            <div class="d-flex justify-content-between small mb-1">
+                                <span th:text="${r.genero}">Género</span>
+                                <span class="text-info" th:text="${r.stockTotal} + ' uds'">0 uds</span>
+                            </div>
+                            <div class="progress bg-dark" style="height: 10px;">
+                                <div class="progress-bar bg-info" role="progressbar"
+                                     th:style="'width: ' + ${(r.stockTotal * 100.0) / maxStockGenero} + '%'"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Pipeline 2: Ventas por plataforma ($unwind) -->
+        <div class="col-lg-6">
+            <div class="card ng-card h-100">
+                <div class="card-header ng-card-header">
+                    <h5 class="mb-0 text-white"><i class="bi bi-cash-coin text-success me-2"></i>Ventas Reales por Plataforma ($unwind)</h5>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive mb-3">
+                        <table class="table table-dark-ng table-sm align-middle mb-0">
+                            <thead>
+                            <tr>
+                                <th>Plataforma</th>
+                                <th class="text-center">Unidades Vendidas</th>
+                                <th class="text-end">Ingresos Totales</th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            <tr th:each="v : ${ventasPlataforma}">
+                                <td class="fw-semibold text-white" th:text="${v.plataforma}">Plataforma</td>
+                                <td class="text-center"><span class="badge bg-primary" th:text="${v.unidadesVendidas}">0</span></td>
+                                <td class="text-end text-success fw-bold"
+                                    th:text="'$' + ${#numbers.formatDecimal(v.ingresosTotales, 1, 2)}">$0.00</td>
+                            </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <h6 class="small text-secondary text-uppercase mt-4 mb-3">Participación de Ingresos por Plataforma</h6>
+                    <div class="d-flex flex-column gap-2">
+                        <div th:each="v : ${ventasPlataforma}">
+                            <div class="d-flex justify-content-between small mb-1">
+                                <span th:text="${v.plataforma}">Plataforma</span>
+                                <span class="text-success"
+                                      th:text="'$' + ${#numbers.formatDecimal(v.ingresosTotales, 1, 2)} + ' (' + ${#numbers.formatDecimal(totalIngresos > 0 ? (v.ingresosTotales * 100.0) / totalIngresos : 0, 1, 1)} + '%)'">0%</span>
+                            </div>
+                            <div class="progress bg-dark" style="height: 10px;">
+                                <div class="progress-bar bg-success" role="progressbar"
+                                     th:style="'width: ' + ${totalIngresos > 0 ? (v.ingresosTotales * 100.0) / totalIngresos : 0} + '%'"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

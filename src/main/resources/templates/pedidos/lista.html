@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Pedidos')}"></head>
+<body>
+
+<nav th:replace="~{fragments/layout :: navbar('pedidos')}"></nav>
+<div th:replace="~{fragments/layout :: alerts}"></div>
+
+<main class="container my-4">
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
+        <div>
+            <h2 class="fw-bold mb-1"><i class="bi bi-bag-check text-info me-2"></i>Órdenes de Compra</h2>
+            <p class="text-secondary mb-0">Pedidos con ítems embebidos y control automático de inventario.</p>
+        </div>
+        <div class="d-flex gap-2">
+            <a class="btn btn-outline-secondary" th:href="@{/pedidos}">Ver Todos</a>
+            <a class="btn btn-ng-primary" th:href="@{/pedidos/nuevo}">
+                <i class="bi bi-cart-plus me-1"></i>Nuevo Pedido
+            </a>
+        </div>
+    </div>
+
+    <div class="card ng-card mb-4">
+        <div class="card-body">
+            <form th:action="@{/pedidos}" method="get" class="row g-3 align-items-end">
+                <div class="col-md-4">
+                    <label class="form-label small fw-semibold text-info">Estado (@Query)</label>
+                    <select class="form-select" name="estado">
+                        <option value="">-- Todos los estados --</option>
+                        <option th:each="est : ${estados}" th:value="${est}" th:text="${est}"
+                                th:selected="${est == estadoSeleccionado}"></option>
+                    </select>
+                </div>
+                <div class="col-md-5">
+                    <label class="form-label small fw-semibold text-info">Email del Cliente (@Query)</label>
+                    <input type="text" class="form-control" name="email" th:value="${email}"
+                           placeholder="Ej. carlos.mendoza@nexusmail.com">
+                </div>
+                <div class="col-md-3 d-grid">
+                    <button class="btn btn-outline-info" type="submit">
+                        <i class="bi bi-funnel me-1"></i>Filtrar Pedidos
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="card ng-card">
+        <div class="card-header ng-card-header">
+            <span class="fw-semibold text-white">
+                Total de pedidos: <span class="badge bg-info text-dark" th:text="${#lists.size(pedidos)}">0</span>
+            </span>
+        </div>
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-dark-ng table-hover align-middle mb-0">
+                    <thead>
+                    <tr>
+                        <th class="ps-3">Fecha</th>
+                        <th>Cliente</th>
+                        <th>Método de Pago</th>
+                        <th class="text-center">Ítems</th>
+                        <th>Estado</th>
+                        <th class="text-end">Total</th>
+                        <th class="text-end pe-3">Acciones</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr th:if="${#lists.isEmpty(pedidos)}">
+                        <td colspan="7" class="text-center text-secondary py-4">No se encontraron pedidos registrados.</td>
+                    </tr>
+                    <tr th:each="p : ${pedidos}">
+                        <td class="ps-3 small text-secondary"
+                            th:text="${p.fechaPedido != null ? #temporals.format(p.fechaPedido, 'dd/MM/yyyy HH:mm') : '-'}">fecha</td>
+                        <td>
+                            <div class="fw-semibold text-white" th:text="${p.clienteNombre}">Cliente</div>
+                            <div class="small text-secondary" th:text="${p.clienteEmail}">email</div>
+                        </td>
+                        <td th:text="${p.metodoPago}">Pago</td>
+                        <td class="text-center">
+                            <span class="badge bg-secondary" th:text="${#lists.size(p.items)} + ' título(s)'">1</span>
+                        </td>
+                        <td>
+                            <span class="badge"
+                                  th:classappend="${p.estado == 'ENTREGADO' ? 'bg-success' : (p.estado == 'CANCELADO' ? 'bg-danger' : (p.estado == 'ENVIADO' ? 'bg-info text-dark' : 'bg-warning text-dark'))}"
+                                  th:text="${p.estado}">ESTADO</span>
+                        </td>
+                        <td class="text-end fw-bold text-info" th:text="'$' + ${#numbers.formatDecimal(p.total, 1, 2)}">$0.00</td>
+                        <td class="text-end pe-3">
+                            <div class="d-inline-flex gap-1">
+                                <a class="btn btn-sm btn-outline-info" th:href="@{/pedidos/{id}(id=${p.id})}" title="Ver detalle">
+                                    <i class="bi bi-eye"></i>
+                                </a>
+                                <form th:action="@{/pedidos/eliminar/{id}(id=${p.id})}" method="post"
+                                      onsubmit="return confirm('¿Eliminar este pedido? Si no está cancelado, el stock será restaurado.');">
+                                    <button class="btn btn-sm btn-outline-danger" type="submit" title="Eliminar">
+                                        <i class="bi bi-trash"></i>
+                                    </button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

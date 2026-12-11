@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Nuevo Pedido')}"></head>
+<body>
+
+<nav th:replace="~{fragments/layout :: navbar('pedidos')}"></nav>
+<div th:replace="~{fragments/layout :: alerts}"></div>
+
+<main class="container my-4">
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+            <div class="card ng-card">
+                <div class="card-header ng-card-header d-flex justify-content-between align-items-center">
+                    <h4 class="mb-0 text-white"><i class="bi bi-cart-plus text-info me-2"></i>Registrar Nuevo Pedido</h4>
+                    <a class="btn btn-sm btn-outline-secondary" th:href="@{/pedidos}">Volver</a>
+                </div>
+                <div class="card-body p-4">
+                    <form th:action="@{/pedidos/guardar}" th:object="${pedidoForm}" method="post" id="pedidoForm">
+                        <div class="row g-3 mb-4">
+                            <div class="col-md-6">
+                                <label class="form-label">Cliente *</label>
+                                <select class="form-select" th:field="*{clienteId}" required>
+                                    <option value="">-- Seleccionar cliente --</option>
+                                    <option th:each="c : ${clientes}" th:value="${c.id}"
+                                            th:text="${c.nombreCompleto + ' (' + c.gamerTag + ')'}"></option>
+                                </select>
+                                <div class="text-danger small mt-1" th:if="${#fields.hasErrors('clienteId')}" th:errors="*{clienteId}"></div>
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label">Método de Pago *</label>
+                                <select class="form-select" th:field="*{metodoPago}" required>
+                                    <option value="">-- Elegir --</option>
+                                    <option th:each="m : ${metodosPago}" th:value="${m}" th:text="${m}"></option>
+                                </select>
+                                <div class="text-danger small mt-1" th:if="${#fields.hasErrors('metodoPago')}" th:errors="*{metodoPago}"></div>
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label">Estado Inicial</label>
+                                <select class="form-select" th:field="*{estado}">
+                                    <option th:each="e : ${estados}" th:value="${e}" th:text="${e}"></option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <h5 class="mb-0 text-info"><i class="bi bi-list-check me-2"></i>Videojuegos del Pedido</h5>
+                            <button type="button" class="btn btn-sm btn-outline-info" onclick="agregarFilaItem()">
+                                <i class="bi bi-plus-lg me-1"></i>Agregar otro videojuego
+                            </button>
+                        </div>
+
+                        <div id="itemsContainer" class="d-flex flex-column gap-2 mb-3">
+                            <div class="row g-2 align-items-end item-row p-2 rounded border border-secondary-subtle"
+                                 th:each="item, stat : *{items}">
+                                <div class="col-md-7">
+                                    <label class="form-label small">Videojuego *</label>
+                                    <select class="form-select item-select"
+                                            th:field="*{items[__${stat.index}__].videojuegoId}"
+                                            onchange="actualizarResumen()" required>
+                                        <option value="" data-precio="0">-- Seleccionar videojuego --</option>
+                                        <option th:each="v : ${videojuegos}"
+                                                th:value="${v.id}"
+                                                th:attr="data-precio=${v.precio},data-stock=${v.stock}"
+                                                th:disabled="${v.stock == 0}"
+                                                th:text="${v.titulo + ' [' + v.plataforma + '] — $' + #numbers.formatDecimal(v.precio, 1, 2) + ' (Stock: ' + v.stock + ')'}"></option>
+                                    </select>
+                                </div>
+                                <div class="col-md-3">
+                                    <label class="form-label small">Cantidad *</label>
+                                    <input type="number" min="1" class="form-control item-qty"
+                                           th:field="*{items[__${stat.index}__].cantidad}"
+                                           oninput="actualizarResumen()" required>
+                                </div>
+                                <div class="col-md-2 d-grid">
+                                    <button type="button" class="btn btn-outline-danger" onclick="eliminarFilaItem(this)"
+                                            title="Quitar ítem">
+                                        <i class="bi bi-x-lg"></i> Quitar
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="d-flex justify-content-between align-items-center p-3 rounded bg-dark bg-opacity-50 border border-secondary-subtle mb-4">
+                            <span class="text-secondary">Total estimado (calculado y validado en servidor al guardar):</span>
+                            <span class="fs-4 fw-bold text-info" id="totalEstimado">$0.00</span>
+                        </div>
+
+                        <div class="d-flex justify-content-end gap-2">
+                            <a class="btn btn-outline-secondary" th:href="@{/pedidos}">Cancelar</a>
+                            <button class="btn btn-ng-primary" type="submit">
+                                <i class="bi bi-check2-circle me-1"></i>Confirmar Pedido
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<template id="itemRowTemplate">
+    <div class="row g-2 align-items-end item-row p-2 rounded border border-secondary-subtle">
+        <div class="col-md-7">
+            <label class="form-label small">Videojuego *</label>
+            <select class="form-select item-select" onchange="actualizarResumen()" required></select>
+        </div>
+        <div class="col-md-3">
+            <label class="form-label small">Cantidad *</label>
+            <input type="number" min="1" value="1" class="form-control item-qty" oninput="actualizarResumen()" required>
+        </div>
+        <div class="col-md-2 d-grid">
+            <button type="button" class="btn btn-outline-danger" onclick="eliminarFilaItem(this)" title="Quitar ítem">
+                <i class="bi bi-x-lg"></i> Quitar
+            </button>
+        </div>
+    </div>
+</template>
+
+<script>
+    function reindexarFilas() {
+        const rows = document.querySelectorAll('#itemsContainer .item-row');
+        rows.forEach((row, idx) => {
+            const select = row.querySelector('.item-select');
+            const qty = row.querySelector('.item-qty');
+            select.name = `items[${idx}].videojuegoId`;
+            select.id = `items${idx}.videojuegoId`;
+            qty.name = `items[${idx}].cantidad`;
+            qty.id = `items${idx}.cantidad`;
+        });
+    }
+
+    function agregarFilaItem() {
+        const container = document.getElementById('itemsContainer');
+        const firstSelect = container.querySelector('.item-select');
+        const tpl = document.getElementById('itemRowTemplate').content.cloneNode(true);
+        const newSelect = tpl.querySelector('.item-select');
+        newSelect.innerHTML = firstSelect.innerHTML;
+        newSelect.selectedIndex = 0;
+        container.appendChild(tpl);
+        reindexarFilas();
+        actualizarResumen();
+    }
+
+    function eliminarFilaItem(btn) {
+        const container = document.getElementById('itemsContainer');
+        const rows = container.querySelectorAll('.item-row');
+        if (rows.length <= 1) {
+            return;
+        }
+        btn.closest('.item-row').remove();
+        reindexarFilas();
+        actualizarResumen();
+    }
+
+    function actualizarResumen() {
+        let total = 0;
+        document.querySelectorAll('#itemsContainer .item-row').forEach(row => {
+            const select = row.querySelector('.item-select');
+            const opt = select.options[select.selectedIndex];
+            const precio = opt ? parseFloat(opt.getAttribute('data-precio') || '0') : 0;
+            const qty = parseInt(row.querySelector('.item-qty').value || '0', 10);
+            if (!isNaN(precio) && !isNaN(qty) && qty > 0) {
+                total += precio * qty;
+            }
+        });
+        document.getElementById('totalEstimado').textContent = '$' + total.toFixed(2);
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+        reindexarFilas();
+        actualizarResumen();
+    });
+</script>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

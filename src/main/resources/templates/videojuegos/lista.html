@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Catálogo de Videojuegos')}"></head>
+<body>
+
+<nav th:replace="~{fragments/layout :: navbar('videojuegos')}"></nav>
+<div th:replace="~{fragments/layout :: alerts}"></div>
+
+<main class="container my-4">
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
+        <div>
+            <h2 class="fw-bold mb-1"><i class="bi bi-joystick text-info me-2"></i>Catálogo de Videojuegos</h2>
+            <p class="text-secondary mb-0">Consultas nativas MongoDB <code>@Query</code> y administración CRUD completa.</p>
+        </div>
+        <div class="d-flex gap-2">
+            <a class="btn btn-outline-secondary" th:href="@{/videojuegos}">
+                <i class="bi bi-arrow-counterclockwise me-1"></i>Ver Todo
+            </a>
+            <a class="btn btn-ng-primary" th:href="@{/videojuegos/nuevo}">
+                <i class="bi bi-plus-circle me-1"></i>Agregar Videojuego
+            </a>
+        </div>
+    </div>
+
+    <!-- Panel dinámico de consultas @Query -->
+    <div class="card ng-card mb-4">
+        <div class="card-header ng-card-header">
+            <span class="fw-semibold text-white"><i class="bi bi-funnel text-info me-2"></i>Buscador y Filtros Dinámicos (MongoDB @Query)</span>
+        </div>
+        <div class="card-body">
+            <div class="row g-3">
+                <!-- Query 1: Regex título o desarrollador -->
+                <div class="col-lg-4">
+                    <form th:action="@{/videojuegos}" method="get" class="p-3 rounded border border-secondary-subtle h-100">
+                        <input type="hidden" name="modo" value="texto">
+                        <label class="form-label small fw-semibold text-info">1. Título o Desarrollador ($or / $regex)</label>
+                        <div class="input-group">
+                            <input type="text" class="form-control" name="texto" th:value="${texto}"
+                                   placeholder="Ej. Zelda, Capcom, Elden...">
+                            <button class="btn btn-outline-info" type="submit"><i class="bi bi-search"></i></button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Query 2: Plataforma y rango de precio -->
+                <div class="col-lg-4">
+                    <form th:action="@{/videojuegos}" method="get" class="p-3 rounded border border-secondary-subtle h-100">
+                        <input type="hidden" name="modo" value="precio">
+                        <label class="form-label small fw-semibold text-info">2. Plataforma y Precio ($gte / $lte)</label>
+                        <div class="row g-2">
+                            <div class="col-12">
+                                <select class="form-select form-select-sm" name="plataforma" required>
+                                    <option value="">-- Plataforma --</option>
+                                    <option th:each="p : ${plataformas}" th:value="${p}" th:text="${p}"
+                                            th:selected="${p == plataforma}"></option>
+                                </select>
+                            </div>
+                            <div class="col-5">
+                                <input type="number" step="0.01" min="0" class="form-control form-control-sm"
+                                       name="precioMin" th:value="${precioMin}" placeholder="Min $">
+                            </div>
+                            <div class="col-5">
+                                <input type="number" step="0.01" min="0" class="form-control form-control-sm"
+                                       name="precioMax" th:value="${precioMax}" placeholder="Max $">
+                            </div>
+                            <div class="col-2 d-grid">
+                                <button class="btn btn-sm btn-outline-info" type="submit"><i class="bi bi-filter"></i></button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Query 3 & 4: Stock bajo y Género disponible -->
+                <div class="col-lg-4 d-flex flex-column gap-2">
+                    <form th:action="@{/videojuegos}" method="get" class="p-2 rounded border border-secondary-subtle">
+                        <input type="hidden" name="modo" value="genero">
+                        <label class="form-label small fw-semibold text-info mb-1">3. Género Disponible (stock &gt; 0)</label>
+                        <div class="input-group input-group-sm">
+                            <select class="form-select" name="genero" required>
+                                <option value="">-- Seleccionar género --</option>
+                                <option th:each="g : ${generos}" th:value="${g}" th:text="${g}"
+                                        th:selected="${g == genero}"></option>
+                            </select>
+                            <button class="btn btn-outline-success" type="submit">Filtrar</button>
+                        </div>
+                    </form>
+
+                    <form th:action="@{/videojuegos}" method="get" class="p-2 rounded border border-secondary-subtle">
+                        <input type="hidden" name="modo" value="stock">
+                        <label class="form-label small fw-semibold text-warning mb-1">4. Alerta Stock Bajo (&le; umbral)</label>
+                        <div class="input-group input-group-sm">
+                            <input type="number" min="0" class="form-control" name="umbralStock" th:value="${umbralStock}">
+                            <button class="btn btn-outline-warning" type="submit">Ver Alertas</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tabla de resultados -->
+    <div class="card ng-card">
+        <div class="card-header ng-card-header d-flex justify-content-between align-items-center">
+            <span class="fw-semibold text-white">
+                Resultados: <span class="badge bg-info text-dark" th:text="${#lists.size(videojuegos)}">0</span>
+            </span>
+            <span class="small text-secondary" th:if="${!#strings.isEmpty(modoActivo)}"
+                  th:text="'Filtro activo: ' + ${modoActivo}"></span>
+        </div>
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-dark-ng table-hover align-middle mb-0">
+                    <thead>
+                    <tr>
+                        <th class="ps-3">Juego</th>
+                        <th>SKU</th>
+                        <th>Género</th>
+                        <th>Plataforma</th>
+                        <th>Desarrollador</th>
+                        <th class="text-center">Año</th>
+                        <th class="text-end">Precio</th>
+                        <th class="text-center">Stock</th>
+                        <th class="text-center">ESRB</th>
+                        <th class="text-end pe-3">Acciones</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr th:if="${#lists.isEmpty(videojuegos)}">
+                        <td colspan="10" class="text-center text-secondary py-4">
+                            No se encontraron videojuegos con los criterios seleccionados.
+                        </td>
+                    </tr>
+                    <tr th:each="v : ${videojuegos}">
+                        <td class="ps-3">
+                            <div class="d-flex align-items-center gap-2">
+                                <img th:src="${#strings.isEmpty(v.imagenUrl) ? 'https://placehold.co/48x60/131a2a/00e5ff?text=NG' : v.imagenUrl}"
+                                     alt="Portada" class="ng-cover-thumb">
+                                <span class="fw-semibold text-white" th:text="${v.titulo}">Título</span>
+                            </div>
+                        </td>
+                        <td><code class="text-info" th:text="${v.codigoSku}">SKU</code></td>
+                        <td><span class="badge bg-secondary" th:text="${v.genero}">Género</span></td>
+                        <td th:text="${v.plataforma}">Plataforma</td>
+                        <td class="text-secondary" th:text="${v.desarrollador}">Dev</td>
+                        <td class="text-center" th:text="${v.anioLanzamiento}">2024</td>
+                        <td class="text-end fw-bold text-info" th:text="'$' + ${#numbers.formatDecimal(v.precio, 1, 2)}">$0.00</td>
+                        <td class="text-center">
+                            <span class="badge"
+                                  th:classappend="${v.stock == 0 ? 'bg-danger' : (v.stock <= 5 ? 'bg-warning text-dark' : 'bg-success')}"
+                                  th:text="${v.stock}">0</span>
+                        </td>
+                        <td class="text-center"><span class="badge border border-secondary text-light" th:text="${v.clasificacionEsrb}">E</span></td>
+                        <td class="text-end pe-3">
+                            <div class="d-inline-flex gap-1">
+                                <a class="btn btn-sm btn-outline-info" th:href="@{/videojuegos/editar/{id}(id=${v.id})}" title="Editar">
+                                    <i class="bi bi-pencil-square"></i>
+                                </a>
+                                <form th:action="@{/videojuegos/eliminar/{id}(id=${v.id})}" method="post"
+                                      onsubmit="return confirm('¿Eliminar este videojuego del catálogo?');">
+                                    <button class="btn btn-sm btn-outline-danger" type="submit" title="Eliminar">
+                                        <i class="bi bi-trash"></i>
+                                    </button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

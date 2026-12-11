@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head(${esEdicion} ? 'Editar Cliente' : 'Nuevo Cliente')}"></head>
+<body>
+
+<nav th:replace="~{fragments/layout :: navbar('clientes')}"></nav>
+<div th:replace="~{fragments/layout :: alerts}"></div>
+
+<main class="container my-4">
+    <div class="row justify-content-center">
+        <div class="col-lg-7">
+            <div class="card ng-card">
+                <div class="card-header ng-card-header d-flex justify-content-between align-items-center">
+                    <h4 class="mb-0 text-white">
+                        <i class="bi bi-person-badge text-info me-2"></i>
+                        <span th:text="${esEdicion} ? 'Editar Cliente' : 'Registrar Cliente'">Cliente</span>
+                    </h4>
+                    <a class="btn btn-sm btn-outline-secondary" th:href="@{/clientes}">Volver</a>
+                </div>
+                <div class="card-body p-4">
+                    <form th:action="${esEdicion} ? @{/clientes/actualizar/{id}(id=${cliente.id})} : @{/clientes/guardar}"
+                          th:object="${cliente}" method="post" novalidate>
+                        <div class="row g-3">
+                            <div class="col-12">
+                                <label class="form-label">Nombre Completo *</label>
+                                <input type="text" class="form-control" th:field="*{nombreCompleto}" placeholder="Ej. Carlos Mendoza">
+                                <div class="text-danger small mt-1" th:if="${#fields.hasErrors('nombreCompleto')}" th:errors="*{nombreCompleto}"></div>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Correo Electrónico *</label>
+                                <input type="email" class="form-control" th:field="*{email}" placeholder="correo@nexusmail.com">
+                                <div class="text-danger small mt-1" th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></div>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">GamerTag *</label>
+                                <input type="text" class="form-control" th:field="*{gamerTag}" placeholder="Ej. ShadowKnight99">
+                                <div class="text-danger small mt-1" th:if="${#fields.hasErrors('gamerTag')}" th:errors="*{gamerTag}"></div>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Teléfono *</label>
+                                <input type="text" class="form-control" th:field="*{telefono}" placeholder="4151234567">
+                                <div class="text-danger small mt-1" th:if="${#fields.hasErrors('telefono')}" th:errors="*{telefono}"></div>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Ciudad *</label>
+                                <input type="text" class="form-control" th:field="*{ciudad}" placeholder="San Miguel de Allende">
+                                <div class="text-danger small mt-1" th:if="${#fields.hasErrors('ciudad')}" th:errors="*{ciudad}"></div>
+                            </div>
+                        </div>
+
+                        <div class="d-flex justify-content-end gap-2 mt-4">
+                            <a class="btn btn-outline-secondary" th:href="@{/clientes}">Cancelar</a>
+                            <button class="btn btn-ng-primary" type="submit">
+                                <i class="bi bi-save me-1"></i>
+                                <span th:text="${esEdicion} ? 'Guardar Cambios' : 'Registrar Cliente'">Guardar</span>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

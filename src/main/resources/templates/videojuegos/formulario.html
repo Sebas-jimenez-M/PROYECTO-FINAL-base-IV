@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head(${esEdicion} ? 'Editar Videojuego' : 'Nuevo Videojuego')}"></head>
+<body>
+
+<nav th:replace="~{fragments/layout :: navbar('videojuegos')}"></nav>
+<div th:replace="~{fragments/layout :: alerts}"></div>
+
+<main class="container my-4">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card ng-card">
+                <div class="card-header ng-card-header d-flex justify-content-between align-items-center">
+                    <h4 class="mb-0 text-white">
+                        <i class="bi bi-joystick text-info me-2"></i>
+                        <span th:text="${esEdicion} ? 'Editar Videojuego' : 'Registrar Videojuego'">Videojuego</span>
+                    </h4>
+                    <a class="btn btn-sm btn-outline-secondary" th:href="@{/videojuegos}">Volver</a>
+                </div>
+                <div class="card-body p-4">
+                    <form th:action="${esEdicion} ? @{/videojuegos/actualizar/{id}(id=${videojuego.id})} : @{/videojuegos/guardar}"
+                          th:object="${videojuego}" method="post" novalidate>
+                        <div class="row g-3">
+                            <div class="col-md-4">
+                                <label class="form-label">Código SKU *</label>
+                                <input type="text" class="form-control" th:field="*{codigoSku}" placeholder="NG-PS5-021">
+                                <div class="text-danger small mt-1" th:if="${#fields.hasErrors('codigoSku')}" th:errors="*{codigoSku}"></div>
+                            </div>
+                            <div class="col-md-8">
+                                <label class="form-label">Título *</label>
+                                <input type="text" class="form-control" th:field="*{titulo}" placeholder="Nombre del videojuego">
+                                <div class="text-danger small mt-1" th:if="${#fields.hasErrors('titulo')}" th:errors="*{titulo}"></div>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label">Género *</label>
+                                <input type="text" class="form-control" th:field="*{genero}" placeholder="RPG, Acción, Aventura...">
+                                <div class="text-danger small mt-1" th:if="${#fields.hasErrors('genero')}" th:errors="*{genero}"></div>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label">Plataforma *</label>
+                                <select class="form-select" th:field="*{plataforma}">
+                                    <option value="">-- Seleccionar --</option>
+                                    <option value="PS5">PS5</option>
+                                    <option value="Xbox Series X">Xbox Series X</option>
+                                    <option value="Nintendo Switch">Nintendo Switch</option>
+                                    <option value="PC">PC</option>
+                                </select>
+                                <div class="text-danger small mt-1" th:if="${#fields.hasErrors('plataforma')}" th:errors="*{plataforma}"></div>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label">Desarrollador *</label>
+                                <input type="text" class="form-control" th:field="*{desarrollador}" placeholder="Estudio">
+                                <div class="text-danger small mt-1" th:if="${#fields.hasErrors('desarrollador')}" th:errors="*{desarrollador}"></div>
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label">Año Lanzamiento *</label>
+                                <input type="number" class="form-control" th:field="*{anioLanzamiento}" min="1970" max="2100">
+                                <div class="text-danger small mt-1" th:if="${#fields.hasErrors('anioLanzamiento')}" th:errors="*{anioLanzamiento}"></div>
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label">Precio (USD) *</label>
+                                <input type="number" step="0.01" min="0.01" class="form-control" th:field="*{precio}">
+                                <div class="text-danger small mt-1" th:if="${#fields.hasErrors('precio')}" th:errors="*{precio}"></div>
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label">Stock *</label>
+                                <input type="number" min="0" class="form-control" th:field="*{stock}">
+                                <div class="text-danger small mt-1" th:if="${#fields.hasErrors('stock')}" th:errors="*{stock}"></div>
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label">ESRB *</label>
+                                <select class="form-select" th:field="*{clasificacionEsrb}">
+                                    <option value="">-- Elegir --</option>
+                                    <option value="E">E</option>
+                                    <option value="E10+">E10+</option>
+                                    <option value="T">T</option>
+                                    <option value="M">M</option>
+                                </select>
+                                <div class="text-danger small mt-1" th:if="${#fields.hasErrors('clasificacionEsrb')}" th:errors="*{clasificacionEsrb}"></div>
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label">URL de Portada (opcional)</label>
+                                <input type="url" class="form-control" th:field="*{imagenUrl}" placeholder="https://...">
+                            </div>
+                        </div>
+
+                        <div class="d-flex justify-content-end gap-2 mt-4">
+                            <a class="btn btn-outline-secondary" th:href="@{/videojuegos}">Cancelar</a>
+                            <button class="btn btn-ng-primary" type="submit">
+                                <i class="bi bi-save me-1"></i>
+                                <span th:text="${esEdicion} ? 'Guardar Cambios' : 'Registrar Videojuego'">Guardar</span>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>
